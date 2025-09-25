@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tulipanzitos🌷💖</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at 30% 30%, #ffb3cc, #ffd699, #ffeb99, #ccfffd);
+      background-size: 400% 400%;
+      animation: bgAnim 20s ease infinite;
+      position: relative;
+    }
+
+    @keyframes bgAnim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .flor, .texto, .corazon, .chispa, .estrella {
+      position: absolute;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+
+    .flor {
+      font-size: 2rem;
+      transform-origin: center;
+      animation-name: floatFall;
+    }
+
+    @keyframes floatFall {
+      0% { transform: translate(-20px, -10%) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translate(20px, 50vh) rotate(180deg); }
+      100% { transform: translate(-20px, 110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .texto {
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px #ffeb3b;
+      transform-origin: center;
+      animation-name: floatText;
+      opacity: 0;
+      color: #f9d742;
+    }
+
+    @keyframes floatText {
+      0% { transform: translate(0px, -10%) scale(1) rotate(-10deg); opacity: 0; }
+      20% { opacity: 1; }
+      50% { transform: translate(10px, 50vh) scale(1.2) rotate(10deg); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(-10px, 110vh) scale(1) rotate(-10deg); opacity: 0; }
+    }
+
+    .brillo {
+      text-shadow: 0 0 10px #fff176, 0 0 20px #fff176, 0 0 30px #fff176;
+      animation: glowAnim 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowAnim {
+      0% { text-shadow: 0 0 10px #fff176,0 0 20px #fff176,0 0 30px #fff176; }
+      100% { text-shadow: 0 0 20px #ff69b4,0 0 40px #ff69b4,0 0 60px #ff69b4; }
+    }
+
+    .corazon {
+      font-size: 3rem;
+      animation: corazonAnim 1s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes corazonAnim {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.8) rotate(360deg); opacity: 0; }
+    }
+
+    .chispa {
+      font-size: 1rem;
+      animation: sparkAnim 2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sparkAnim {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(0,-100px) scale(0); opacity: 0; }
+    }
+
+    .estrella {
+      color: #fff;
+      font-size: 1rem;
+      opacity: 0.8;
+      animation-name: starAnim;
+      animation-duration: 15s;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes starAnim {
+      0% { transform: translateY(0); opacity: 0.8; }
+      50% { opacity: 0.3; }
+      100% { transform: translateY(-100vh); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // Flores (tulipanes)
+  for (let i = 0; i < 40; i++) {
+    const flor = document.createElement('div');
+    flor.className = 'flor';
+    flor.style.left = Math.random() * 100 + 'vw';
+    flor.style.fontSize = (Math.random() * 2 + 2) + 'rem';
+    flor.style.animationDuration = (Math.random() * 5 + 4) + 's';
+    flor.style.animationDelay = Math.random() * 5 + 's';
+    if (Math.random() < 0.2) flor.classList.add('brillo');
+    flor.textContent = '🌷';
+    document.body.appendChild(flor);
+  }
+
+  // Textos
+  for (let i = 0; i < 15; i++) {
+    const texto = document.createElement('div');
+    texto.className = 'texto';
+    texto.style.left = Math.random() * 100 + 'vw';
+    texto.style.fontSize = (Math.random() * 2 + 2.5) + 'rem';
+    texto.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    texto.style.animationDelay = Math.random() * 5 + 's';
+    if (Math.random() < 0.3) texto.classList.add('brillo');
+    texto.textContent = 'TQM KIARA 🌷';
+    document.body.appendChild(texto);
+  }
+
+  // Estrellas de fondo
+  for (let i = 0; i < 30; i++) {
+    const estrella = document.createElement('div');
+    estrella.className = 'estrella';
+    estrella.style.left = Math.random() * 100 + 'vw';
+    estrella.style.top = Math.random() * 100 + 'vh';
+    estrella.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+    estrella.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    estrella.textContent = '✨';
+    document.body.appendChild(estrella);
+  }
+
+  // Alerta después de 5 segundos
+  setTimeout(() => {
+    alert('Si estás viendo esto, ez xq eres la niña más hermosa del mundo ya vv jaskjaja');
+  }, 5000);
+
+  // Corazones al tocar
+  function crearCorazon(x, y) {
+    const c = document.createElement('div');
+    c.className = 'corazon';
+    c.style.left = x - 30 + 'px';
+    c.style.top = y - 30 + 'px';
+    c.textContent = '💖';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 1000);
+
+    // Mini chispas
+    for (let i = 0; i < 3; i++) {
+      const spark = document.createElement('div');
+      spark.className = 'chispa';
+      spark.style.left = x + 'px';
+      spark.style.top = y + 'px';
+      spark.textContent = '💖';
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 2000);
+    }
+  }
+
+  document.addEventListener('click', e => crearCorazon(e.clientX, e.clientY));
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    crearCorazon(t.clientX, t.clientY);
+  });
+</script>
+
+</body>
+</html>
